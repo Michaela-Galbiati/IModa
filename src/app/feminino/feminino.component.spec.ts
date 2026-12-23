@@ -1,3 +1,4 @@
+import { AppModule } from '../app.module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FemininoComponent } from './feminino.component';
@@ -8,7 +9,7 @@ describe('FemininoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FemininoComponent ]
+      imports: [ AppModule ]
     })
     .compileComponents();
 
@@ -19,5 +20,6 @@ describe('FemininoComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll(".lookbook").length).toBe(4);
   });
 });

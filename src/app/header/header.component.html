@@ -1,12 +1,11 @@
-<div id="question">
-  <h3>Moda</h3>
-<div><a routerLink="/infantil">
-    Infantil
-  </a></div>
-  <div><a routerLink = "/feminino">
-    Feminina
-  </a></div>
-  <div><a routerLink = "/masculino">
-    Masculina
-  </a></div>
-</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a routerLink="/" class="brand" aria-label="IModa, início">I<span>Moda.</span></a>
+    <nav aria-label="Menu principal">
+      <a routerLink="/feminino" routerLinkActive="active" ariaCurrentWhenActive="page">Feminina</a>
+      <a routerLink="/masculino" routerLinkActive="active" ariaCurrentWhenActive="page">Masculina</a>
+      <a routerLink="/infantil" routerLinkActive="active" ariaCurrentWhenActive="page">Infantil</a>
+    </nav>
+    <span class="header-note">GUIA DE ESTILO</span>
+  </div>
+</header>

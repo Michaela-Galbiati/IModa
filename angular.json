@@ -22,7 +22,42 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets",
+                "ignore": [
+                  ".gitkeep",
+                  "COCKB___.TTF",
+                  "Imoda.png",
+                  "boo.zip",
+                  "boo/**",
+                  "fo2.jpg",
+                  "fp.jpg",
+                  "jquery-3.6.3.js",
+                  "m1.jpg",
+                  "m10.jpg",
+                  "m11.jpg",
+                  "m12.jpg",
+                  "m13.jpg",
+                  "m2.jpg",
+                  "m3.jpg",
+                  "m4.jpg",
+                  "m5.jpg",
+                  "m6.jpg",
+                  "m7.jpg",
+                  "m8.jpg",
+                  "m9.jpg",
+                  "mi2.jpg",
+                  "mi5.jpg",
+                  "moda.png",
+                  "modar.png",
+                  "mp4.jpg",
+                  "mv1.jpg",
+                  "mv2.jpg",
+                  "mv8.jpg"
+                ]
+              }
             ],
             "styles": [
               "src/styles.css"
@@ -84,7 +119,42 @@
             "tsConfig": "tsconfig.spec.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets",
+                "ignore": [
+                  ".gitkeep",
+                  "COCKB___.TTF",
+                  "Imoda.png",
+                  "boo.zip",
+                  "boo/**",
+                  "fo2.jpg",
+                  "fp.jpg",
+                  "jquery-3.6.3.js",
+                  "m1.jpg",
+                  "m10.jpg",
+                  "m11.jpg",
+                  "m12.jpg",
+                  "m13.jpg",
+                  "m2.jpg",
+                  "m3.jpg",
+                  "m4.jpg",
+                  "m5.jpg",
+                  "m6.jpg",
+                  "m7.jpg",
+                  "m8.jpg",
+                  "m9.jpg",
+                  "mi2.jpg",
+                  "mi5.jpg",
+                  "moda.png",
+                  "modar.png",
+                  "mp4.jpg",
+                  "mv1.jpg",
+                  "mv2.jpg",
+                  "mv8.jpg"
+                ]
+              }
             ],
             "styles": [
               "src/styles.css"

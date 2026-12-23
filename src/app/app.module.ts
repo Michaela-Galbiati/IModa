@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { Routes, RouterModule } from '@angular/router';
+import { LookbookComponent } from './lookbook/lookbook.component';
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './header/header.component';
 import { PgprincComponent } from './pgprinc/pgprinc.component';
@@ -47,6 +47,7 @@ import { FprimaveraComponent } from './fprimavera/fprimavera.component';
   ],
   imports: [
     BrowserModule,
+    LookbookComponent,
     routing,
   ],
   providers: [],

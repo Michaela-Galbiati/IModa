@@ -1,3 +1,4 @@
+import { LookbookComponent } from '../lookbook/lookbook.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MprimaveraComponent } from './mprimavera.component';
@@ -8,6 +9,7 @@ describe('MprimaveraComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [LookbookComponent],
       declarations: [ MprimaveraComponent ]
     })
     .compileComponents();
@@ -19,5 +21,6 @@ describe('MprimaveraComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('.looks img').length).toBe(9);
   });
 });
