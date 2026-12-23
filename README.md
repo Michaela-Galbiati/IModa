@@ -1,27 +1,38 @@
-# IModa
+# IModa — Guia editorial de moda
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.6.
+Aplicação web de inspiração de moda. Explore referências femininas, masculinas e infantis, organizadas nas quatro estações do ano, e descubra dicas de estilo interativas. Projeto front-end de portfólio, sem e-commerce, autenticação ou API.
 
-## Development server
+## Funcionalidades
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Página inicial editorial com navegação para as três coleções.
+- Galerias responsivas de primavera, verão, outono e inverno, com imagens locais.
+- Dicas sazonais expansíveis e independentes, com estado acessível via teclado e leitor de tela.
+- Rotas dedicadas, indicação de página ativa e redirecionamento de URLs desconhecidas.
 
-## Code scaffolding
+## Tecnologias e arquitetura
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Angular 15, TypeScript 4.9, HTML, CSS, Angular Router e Jasmine/Karma. O componente reutilizável `LookbookComponent` concentra a renderização das galerias; cada coleção fornece suas fotografias locais. O guia sazonal usa estado local do componente, sem dependências de rede.
 
-## Build
+## Executar localmente
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+O projeto preserva a versão original do Angular; utilize Node.js 18 (compatível com o Angular 15) e npm.
 
-## Running unit tests
+```bash
+npm ci
+npm start
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Abra `http://localhost:4200`.
 
-## Running end-to-end tests
+| Comando | Finalidade |
+| --- | --- |
+| `npm run build` | Gera a versão de produção em `dist/imoda` |
+| `npm test -- --watch=false --browsers=ChromeHeadless` | Executa testes unitários e de navegação (Chrome instalado) |
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Publicação
 
-## Further help
+Hospede os arquivos gerados em `dist/imoda` em um servidor estático com fallback para `index.html`, necessário para acessar diretamente as rotas Angular. Não é necessário configurar variáveis de ambiente.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Escopo e autoria
+
+Projeto de Michaela Galbiati. As fotografias e a colagem já estavam presentes no repositório original; não há informação de licença das imagens neste repositório. Verifique permissões antes de reutilizá-las. A versão atual mantém Angular 15; uma atualização para uma versão suportada é uma etapa futura.

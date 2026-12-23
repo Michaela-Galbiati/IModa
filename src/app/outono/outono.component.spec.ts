@@ -1,3 +1,4 @@
+import { LookbookComponent } from '../lookbook/lookbook.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { OutonoComponent } from './outono.component';
@@ -8,6 +9,7 @@ describe('OutonoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [LookbookComponent],
       declarations: [ OutonoComponent ]
     })
     .compileComponents();
@@ -19,5 +21,6 @@ describe('OutonoComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('.looks img').length).toBe(10);
   });
 });

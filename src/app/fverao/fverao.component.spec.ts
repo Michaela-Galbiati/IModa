@@ -1,3 +1,4 @@
+import { LookbookComponent } from '../lookbook/lookbook.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FveraoComponent } from './fverao.component';
@@ -8,6 +9,7 @@ describe('FveraoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [LookbookComponent],
       declarations: [ FveraoComponent ]
     })
     .compileComponents();
@@ -19,5 +21,6 @@ describe('FveraoComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('.looks img').length).toBe(10);
   });
 });

@@ -1,3 +1,4 @@
+import { AppModule } from '../app.module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { InfantilComponent } from './infantil.component';
@@ -8,7 +9,7 @@ describe('InfantilComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ InfantilComponent ]
+      imports: [ AppModule ]
     })
     .compileComponents();
 
@@ -19,5 +20,6 @@ describe('InfantilComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll(".lookbook").length).toBe(4);
   });
 });

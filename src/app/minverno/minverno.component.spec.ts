@@ -1,3 +1,4 @@
+import { LookbookComponent } from '../lookbook/lookbook.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MinvernoComponent } from './minverno.component';
@@ -8,6 +9,7 @@ describe('MinvernoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [LookbookComponent],
       declarations: [ MinvernoComponent ]
     })
     .compileComponents();
@@ -19,5 +21,6 @@ describe('MinvernoComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('.looks img').length).toBe(10);
   });
 });
