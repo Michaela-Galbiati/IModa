@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { gallery } from '../editorial/catalog';
 
 @Component({
   selector: 'app-foutono',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./foutono.component.css']
 })
 export class FoutonoComponent {
-  readonly images = ['fo1.jpg', 'fo2.webp', 'fo3.jpg', 'fo4.jpg', 'fo5.jpg', 'fo6.jpg', 'fo7.jpg', 'fo8.jpg', 'fo9.jpg', 'fo10.jpg'];
+  readonly images = gallery('feminino', 'outono').map(look => look.image);
 }

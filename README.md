@@ -36,3 +36,14 @@ Hospede os arquivos gerados em `dist/imoda` em um servidor estático com fallbac
 ## Escopo e autoria
 
 Projeto de Michaela Galbiati. As fotografias e a colagem já estavam presentes no repositório original; não há informação de licença das imagens neste repositório. Verifique permissões antes de reutilizá-las. A versão atual mantém Angular 15; uma atualização para uma versão suportada é uma etapa futura.
+
+### Experiência editorial ampliada
+
+- `/feminino`, `/masculino`, `/infantil`: galerias originais e acesso aos 12 lookbooks sazonais.
+- `/:collection/:season`: página de estação com referências, guia prático e navegação para outras estações. Identificadores: `feminino`, `masculino`, `infantil` e `primavera`, `verao`, `outono`, `inverno`.
+- `/look/:id`: detalhe de cada referência com navegação anterior/próxima, dicas e favoritos. Exemplo: `/look/feminino-primavera-1`.
+- `/explorar`: busca insensível a acentos, filtros combináveis e parâmetros de URL (`q`, `colecao`, `estacao`) que podem ser compartilhados.
+- `/favoritos`: coleção pessoal, persistida no mesmo navegador com armazenamento local (sem cadastro, analytics ou backend; funciona em memória se o armazenamento estiver indisponível).
+- `/guia`: orientação editorial para aproveitar as referências das quatro estações.
+- `catalog.ts` centraliza os identificadores e os caminhos já usados pelas galerias, evitando listas duplicadas. As imagens existentes não foram substituídas; as sugestões editoriais são gerais, não identificações de marcas/peças. 
+- Rotas inválidas de look/estação exibem mensagem e caminho de recuperação. A configuração Vercel mantém o fallback SPA para acesso direto/recarregamento de rotas.
