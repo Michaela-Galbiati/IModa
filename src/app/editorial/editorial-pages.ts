@@ -49,13 +49,13 @@ export class ExplorePage {
     <section class="wrap editorial-page">
       <ng-container *ngIf="state$ | async as state; else missing">
         <a class="text-link" [routerLink]="['/',state.collection.id]">← {{ state.collection.name }}</a>
-        <div class="editorial-hero">
+        <div class="editorial-hero season-spread">
           <div><p class="eyebrow">{{ state.collection.name }} · Lookbook sazonal</p><h1>{{ state.season.name }}</h1><p class="editorial-theme">{{ state.season.theme }}</p><p class="page-lead">{{ state.season.guide }} {{ state.collection.guide }}</p></div>
-          <img [src]="'assets/' + state.looks[0].image" [alt]="'Referência da coleção ' + state.collection.short + ' de ' + state.season.name">
+          <figure><img [src]="'assets/' + state.looks[0].image" [alt]="'Referência da coleção ' + state.collection.short + ' de ' + state.season.name"><figcaption>01 / {{ state.collection.short }} · {{ state.season.name }}</figcaption></figure>
         </div>
-        <aside class="editorial-panel"><h2>Experimente nesta estação</h2><ol><li *ngFor="let prompt of state.season.prompts">{{ prompt }}</li></ol></aside>
+        <aside class="editorial-panel season-notes"><h2>Experimente nesta estação</h2><ol><li *ngFor="let prompt of state.season.prompts">{{ prompt }}</li></ol></aside>
         <h2 class="editorial-heading">{{ state.looks.length }} inspirações da estação</h2>
-        <div class="editorial-grid"><app-look-card *ngFor="let look of state.looks" [look]="look"></app-look-card></div>
+        <div class="editorial-grid magazine-grid"><app-look-card *ngFor="let look of state.looks" [look]="look"></app-look-card></div>
         <h2 class="editorial-heading">Outras estações da coleção</h2>
         <div class="route-links"><a *ngFor="let season of seasons" [routerLink]="['/',state.collection.id,season.id]" [class.current]="season.id === state.season.id" [attr.aria-current]="season.id === state.season.id ? 'page' : null">{{ season.name }}</a></div>
       </ng-container>
@@ -80,7 +80,7 @@ export class SeasonPage {
       <ng-container *ngIf="state$ | async as state; else missing">
         <a class="text-link" [routerLink]="['/',state.look.collection.id,state.look.season.id]">← Lookbook {{ state.look.season.name }}</a>
         <div class="detail-layout">
-          <img [src]="'assets/' + state.look.image" [alt]="state.look.title + ' da coleção ' + state.look.collection.short + ', ' + state.look.season.name">
+          <figure class="detail-photo"><img [src]="'assets/' + state.look.image" [alt]="state.look.title + ' da coleção ' + state.look.collection.short + ', ' + state.look.season.name"><figcaption>{{ state.look.title }} / {{ state.look.season.name }} — arquivo IModa</figcaption></figure>
           <div><p class="eyebrow">{{ state.look.collection.name }} · {{ state.look.season.name }}</p><h1>{{ state.look.title }}</h1><p class="editorial-theme">{{ state.look.season.theme }}</p><p class="page-lead">Use esta referência visual como ponto de partida. Adapte a composição ao seu gosto, conforto e ao seu guarda-roupa.</p>
             <button type="button" class="action-button" [attr.aria-pressed]="favorites.has(state.look.id)" (click)="favorites.toggle(state.look.id)">{{ favorites.has(state.look.id) ? '♥ Remover dos favoritos' : '♡ Salvar nos favoritos' }}</button>
             <p class="detail-note">Referência editorial, sem oferta comercial, preço ou identificação de marca.</p>

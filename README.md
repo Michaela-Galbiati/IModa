@@ -45,5 +45,5 @@ Projeto de Michaela Galbiati. As fotografias e a colagem já estavam presentes n
 - `/explorar`: busca insensível a acentos, filtros combináveis e parâmetros de URL (`q`, `colecao`, `estacao`) que podem ser compartilhados.
 - `/favoritos`: coleção pessoal, persistida no mesmo navegador com armazenamento local (sem cadastro, analytics ou backend; funciona em memória se o armazenamento estiver indisponível).
 - `/guia`: orientação editorial para aproveitar as referências das quatro estações.
-- `catalog.ts` centraliza os identificadores e os caminhos já usados pelas galerias, evitando listas duplicadas. As imagens existentes não foram substituídas; as sugestões editoriais são gerais, não identificações de marcas/peças. 
+- `catalog.ts` centraliza os identificadores e os caminhos já usados pelas galerias, evitando listas duplicadas. As imagens existentes não foram substituídas; as sugestões editoriais são gerais, não identificações de marcas/peças.
 - Rotas inválidas de look/estação exibem mensagem e caminho de recuperação. A configuração Vercel mantém o fallback SPA para acesso direto/recarregamento de rotas.
