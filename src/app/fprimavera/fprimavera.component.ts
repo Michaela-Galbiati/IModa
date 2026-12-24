@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { gallery } from '../editorial/catalog';
 
 @Component({
   selector: 'app-fprimavera',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./fprimavera.component.css']
 })
 export class FprimaveraComponent {
-  readonly images = ['fp1.jpg', 'fp2.jpg', 'fp3.jpg', 'fp4.jpg', 'fp5.jpg', 'fp6.jpg', 'fp7.jpg', 'fp8.jpg', 'fp9.jpg', 'fp10.jpg'];
+  readonly images = gallery('feminino', 'primavera').map(look => look.image);
 }

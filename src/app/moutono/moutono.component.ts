@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { gallery } from '../editorial/catalog';
 
 @Component({
   selector: 'app-moutono',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./moutono.component.css']
 })
 export class MoutonoComponent {
-  readonly images = ['mo1.jpg', 'mo2.jpg', 'mo3.jpg', 'mo4.jpg', 'mo5.jpg', 'mo6.jpg', 'mo7.jpg', 'mo8.jpg', 'mo9.jpg'];
+  readonly images = gallery('masculino', 'outono').map(look => look.image);
 }

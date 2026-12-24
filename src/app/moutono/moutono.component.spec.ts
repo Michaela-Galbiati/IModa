@@ -1,3 +1,4 @@
+import { RouterTestingModule } from '@angular/router/testing';
 import { LookbookComponent } from '../lookbook/lookbook.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -9,7 +10,7 @@ describe('MoutonoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LookbookComponent],
+      imports: [LookbookComponent, RouterTestingModule],
       declarations: [ MoutonoComponent ]
     })
     .compileComponents();

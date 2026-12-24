@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { gallery } from '../editorial/catalog';
 
 @Component({
   selector: 'app-mverao',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./mverao.component.css']
 })
 export class MveraoComponent {
-  readonly images = ['mv1.webp', 'mv2.webp', 'mv3.jpg', 'mv4.jpg', 'mv5.jpg', 'mv6.jpg', 'mv7.jpg', 'mv8.webp', 'mv9.jpg'];
+  readonly images = gallery('masculino', 'verao').map(look => look.image);
 }
