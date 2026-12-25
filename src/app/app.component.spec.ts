@@ -20,6 +20,22 @@ describe('IModa navigation', () => {
     expect(fixture.nativeElement.querySelectorAll('.collection-card').length).toBe(3);
   }));
 
+  it('keeps footer season accordion accessible and provides separated atelier actions', fakeAsync(() => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const router = TestBed.inject(Router);
+    fixture.detectChanges();
+    router.navigateByUrl('/'); tick(); fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('.atelier-actions a').length).toBe(2);
+    expect(fixture.nativeElement.querySelectorAll('.footer-navigation nav').length).toBe(2);
+    const button = fixture.nativeElement.querySelector('.studio-footer .season-card button');
+    const detail = fixture.nativeElement.querySelector('#' + button.getAttribute('aria-controls'));
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(detail.hidden).toBeTrue();
+    button.click(); fixture.detectChanges();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(detail.hidden).toBeFalse();
+    expect(detail.querySelector('a').getAttribute('href')).toBe('/estacoes/verao');
+  }));
   it('navigates among all collections and returns home on unknown routes', fakeAsync(() => {
     const fixture = TestBed.createComponent(AppComponent);
     const router = TestBed.inject(Router);
@@ -38,3 +54,4 @@ describe('IModa navigation', () => {
     expect(router.url).toBe('/');
   }));
 });
+

@@ -125,7 +125,7 @@ export class FavoritesPage {
     <section class="wrap editorial-page"><p class="eyebrow">Manual IModa</p><h1>Estilo, sem regras.</h1><p class="page-lead">Um guia editorial independente de inspiração visual, organizado pelas quatro estações e três coleções. O propósito é explorar combinações, não vender roupas.</p>
       <div class="editorial-panel"><h2>Como usar o guia</h2><ol><li>Explore uma coleção ou use os filtros para encontrar referências.</li><li>Abra um look para ver a imagem e as sugestões sazonais.</li><li>Salve suas escolhas no caderno de favoritos local.</li><li>Experimente versões com peças que você já possui.</li></ol></div>
       <h2 class="editorial-heading">Um ano inteiro de inspiração</h2><div class="guide-grid"><article *ngFor="let season of seasons" class="editorial-panel"><p class="eyebrow">{{ season.theme }}</p><h2>{{ season.name }}</h2><p>{{ season.guide }}</p><a class="text-link" routerLink="/explorar" [queryParams]="{estacao: season.id}">Explorar {{ season.name }}</a></article></div>
-      <div class="editorial-panel"><h2>Sobre o projeto</h2><p>IModa é um projeto de portfólio. As 36 imagens conceituais foram geradas por IA para as novas edições e inspiram 116 ideias de combinação; não representam produtos ou modelos reais. Não há cadastro, rastreamento nem checkout. Seus favoritos ficam no armazenamento local do navegador.</p></div>
+      <div class="editorial-panel"><h2>Sobre o projeto</h2><p>IModa é um projeto de portfólio. Cada um dos 116 looks tem uma imagem conceitual própria gerada por IA para inspirar as combinações; não representam produtos ou modelos reais. Não há cadastro, rastreamento nem checkout. Seus favoritos ficam no armazenamento local do navegador.</p></div>
     </section>
   `
 })
