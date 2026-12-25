@@ -49,7 +49,7 @@ export class ExplorePage {
     <section class="wrap editorial-page">
       <ng-container *ngIf="state$ | async as state; else missing">
         <a class="text-link" [routerLink]="['/',state.collection.id]">← {{ state.collection.name }}</a>
-        <div class="editorial-hero season-spread">
+        <div class="editorial-hero season-spread" [attr.data-season]="state.season.id">
           <div><p class="eyebrow">{{ state.collection.name }} · Lookbook sazonal</p><h1>{{ state.season.name }}</h1><p class="editorial-theme">{{ state.season.theme }}</p><p class="page-lead">{{ state.season.guide }} {{ state.collection.guide }}</p></div>
           <figure><img [src]="'assets/' + state.looks[0].image" [alt]="'Referência da coleção ' + state.collection.short + ' de ' + state.season.name"><figcaption>01 / {{ state.collection.short }} · {{ state.season.name }}</figcaption></figure>
         </div>
@@ -57,7 +57,7 @@ export class ExplorePage {
         <h2 class="editorial-heading">{{ state.looks.length }} inspirações da estação</h2>
         <div class="editorial-grid magazine-grid"><app-look-card *ngFor="let look of state.looks" [look]="look"></app-look-card></div>
         <h2 class="editorial-heading">Outras estações da coleção</h2>
-        <div class="route-links"><a *ngFor="let season of seasons" [routerLink]="['/',state.collection.id,season.id]" [class.current]="season.id === state.season.id" [attr.aria-current]="season.id === state.season.id ? 'page' : null">{{ season.name }}</a></div>
+        <a class="button" [routerLink]="['/estacoes',state.season.id]">Abrir atelier da estação ↗</a><div class="route-links"><a *ngFor="let season of seasons" [routerLink]="['/',state.collection.id,season.id]" [class.current]="season.id === state.season.id" [attr.aria-current]="season.id === state.season.id ? 'page' : null">{{ season.name }}</a></div>
       </ng-container>
       <ng-template #missing><h1>Lookbook não encontrado</h1><a routerLink="/explorar" class="text-link">Voltar à exploração</a></ng-template>
     </section>
@@ -79,11 +79,11 @@ export class SeasonPage {
     <section class="wrap editorial-page">
       <ng-container *ngIf="state$ | async as state; else missing">
         <a class="text-link" [routerLink]="['/',state.look.collection.id,state.look.season.id]">← Lookbook {{ state.look.season.name }}</a>
-        <div class="detail-layout">
-          <figure class="detail-photo"><img [src]="'assets/' + state.look.image" [alt]="state.look.title + ' da coleção ' + state.look.collection.short + ', ' + state.look.season.name"><figcaption>{{ state.look.title }} / {{ state.look.season.name }} — arquivo IModa</figcaption></figure>
-          <div><p class="eyebrow">{{ state.look.collection.name }} · {{ state.look.season.name }}</p><h1>{{ state.look.title }}</h1><p class="editorial-theme">{{ state.look.season.theme }}</p><p class="page-lead">Use esta referência visual como ponto de partida. Adapte a composição ao seu gosto, conforto e ao seu guarda-roupa.</p>
+        <div class="detail-layout" [attr.data-season]="state.look.season.id">
+          <figure class="detail-photo"><img [src]="'assets/' + state.look.image" [alt]="state.look.title + ' da coleção ' + state.look.collection.short + ', ' + state.look.season.name"><figcaption>{{ state.look.title }} / {{ state.look.season.name }} — moodboard IModa · IA</figcaption></figure>
+          <div><p class="eyebrow">{{ state.look.collection.name }} · {{ state.look.season.name }}</p><h1>{{ state.look.title }}</h1><p class="editorial-theme">{{ state.look.season.theme }}</p><p class="page-lead">{{ state.look.idea }}. Adapte a composição ao seu gosto, conforto e ao seu guarda-roupa.</p>
             <button type="button" class="action-button" [attr.aria-pressed]="favorites.has(state.look.id)" (click)="favorites.toggle(state.look.id)">{{ favorites.has(state.look.id) ? '♥ Remover dos favoritos' : '♡ Salvar nos favoritos' }}</button>
-            <p class="detail-note">Referência editorial, sem oferta comercial, preço ou identificação de marca.</p>
+            <p class="detail-note">Moodboard gerado por IA; referência de cor e estilo, não representação exata da combinação. Sem oferta comercial.</p>
             <h2>Como explorar</h2><ul><li *ngFor="let prompt of state.look.season.prompts">{{ prompt }}</li></ul>
             <div class="route-links"><a *ngIf="state.previous" [routerLink]="['/look',state.previous.id]">← Look anterior</a><a *ngIf="state.next" [routerLink]="['/look',state.next.id]">Próximo look →</a></div>
           </div>
@@ -125,8 +125,9 @@ export class FavoritesPage {
     <section class="wrap editorial-page"><p class="eyebrow">Manual IModa</p><h1>Estilo, sem regras.</h1><p class="page-lead">Um guia editorial independente de inspiração visual, organizado pelas quatro estações e três coleções. O propósito é explorar combinações, não vender roupas.</p>
       <div class="editorial-panel"><h2>Como usar o guia</h2><ol><li>Explore uma coleção ou use os filtros para encontrar referências.</li><li>Abra um look para ver a imagem e as sugestões sazonais.</li><li>Salve suas escolhas no caderno de favoritos local.</li><li>Experimente versões com peças que você já possui.</li></ol></div>
       <h2 class="editorial-heading">Um ano inteiro de inspiração</h2><div class="guide-grid"><article *ngFor="let season of seasons" class="editorial-panel"><p class="eyebrow">{{ season.theme }}</p><h2>{{ season.name }}</h2><p>{{ season.guide }}</p><a class="text-link" routerLink="/explorar" [queryParams]="{estacao: season.id}">Explorar {{ season.name }}</a></article></div>
-      <div class="editorial-panel"><h2>Sobre o projeto</h2><p>IModa é um projeto de portfólio. As imagens fazem parte da galeria existente; não há indicação de disponibilidade comercial. Não há cadastro, rastreamento nem checkout. Seus favoritos ficam no armazenamento local do navegador.</p></div>
+      <div class="editorial-panel"><h2>Sobre o projeto</h2><p>IModa é um projeto de portfólio. As 36 imagens conceituais foram geradas por IA para as novas edições e inspiram 116 ideias de combinação; não representam produtos ou modelos reais. Não há cadastro, rastreamento nem checkout. Seus favoritos ficam no armazenamento local do navegador.</p></div>
     </section>
   `
 })
 export class GuidePage { readonly seasons = SEASONS; }
+

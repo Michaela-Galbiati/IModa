@@ -12,26 +12,32 @@ export const SEASONS: readonly Season[] = [
   { id: 'inverno', name: 'Inverno', theme: 'Camadas e conforto', guide: 'Equilibre conforto térmico e proporção com camadas que podem ser ajustadas ao ambiente.', prompts: ['Comece por uma camada confortável.', 'Ajuste o volume das sobreposições.', 'Escolha peças exteriores de acordo com o clima.'] }
 ] as const;
 export type CollectionId = typeof COLLECTIONS[number]['id'];
-export interface Look { id: string; image: string; title: string; number: number; collection: typeof COLLECTIONS[number]; season: typeof SEASONS[number]; }
-const IMAGES: Record<string, readonly string[]> = {
-  'feminino/primavera': ['fp1.jpg', 'fp2.jpg', 'fp3.jpg', 'fp4.jpg', 'fp5.jpg', 'fp6.jpg', 'fp7.jpg', 'fp8.jpg', 'fp9.jpg', 'fp10.jpg'],
-  'feminino/verao': ['fv1.jpg', 'fv2.jpg', 'fv3.jpg', 'fv4.jpg', 'fv5.jpg', 'fv6.jpg', 'fv7.jpg', 'fv8.jpg', 'fv9.jpg', 'fv10.jpg'],
-  'feminino/outono': ['fo1.jpg', 'fo2.webp', 'fo3.jpg', 'fo4.jpg', 'fo5.jpg', 'fo6.jpg', 'fo7.jpg', 'fo8.jpg', 'fo9.jpg', 'fo10.jpg'],
-  'feminino/inverno': ['fi1.jpg', 'fi2.jpg', 'fi3.jpg', 'fi4.jpg', 'fi5.jpg', 'fi6.jpg', 'fi7.jpg', 'fi8.jpg', 'fi9.jpg'],
-  'masculino/primavera': ['mp1.jpg', 'mp2.jpg', 'mp3.jpg', 'mp4.webp', 'mp5.jpg', 'mp6.jpg', 'mp7.jpg', 'mp8.jpg', 'mp9.jpg'],
-  'masculino/verao': ['mv1.webp', 'mv2.webp', 'mv3.jpg', 'mv4.jpg', 'mv5.jpg', 'mv6.jpg', 'mv7.jpg', 'mv8.webp', 'mv9.jpg'],
-  'masculino/outono': ['mo1.jpg', 'mo2.jpg', 'mo3.jpg', 'mo4.jpg', 'mo5.jpg', 'mo6.jpg', 'mo7.jpg', 'mo8.jpg', 'mo9.jpg'],
-  'masculino/inverno': ['mi1.jpg', 'mi2.webp', 'mi3.jpg', 'mi4.jpg', 'mi5.webp', 'mi6.jpg', 'mi7.jpg', 'mi8.jpg', 'mi9.jpg', 'mi10.jpg'],
-  'infantil/primavera': ['p1.jpg', 'p2.jpg', 'p3.jpg', 'p4.jpg', 'p5.jpg', 'p6.jpg', 'p7.jpg', 'p8.jpg', 'p9.jpg', 'p10.jpg'],
-  'infantil/verao': ['v1.jpg', 'v2.jpg', 'v3.jpg', 'v4.jpg', 'v5.jpg', 'v6.jpg', 'v7.jpg', 'v8.jpg', 'v9.jpg', 'v10.jpg'],
-  'infantil/outono': ['o1.jpg', 'o2.jpg', 'o3.jpg', 'o4.jpg', '05.jpg', 'o6.jpg', 'o7.jpg', 'o8.jpg', 'o9.jpg', 'o10.jpg'],
-  'infantil/inverno': ['i1.jpg', 'i2.jpg', 'i3.jpg', 'i4.jpg', 'i5.jpg', 'i6.jpg', 'i7.jpg', 'i8.jpg', 'i9.jpg', 'i10.jpg'],
+export interface Look { id: string; image: string; title: string; number: number; idea: string; collection: typeof COLLECTIONS[number]; season: typeof SEASONS[number]; }
+// Mantém os 116 identificadores e links originais; o novo arquivo usa 36 conceitos visuais
+// como moodboards para 116 ideias de combinação, não 116 fotografias distintas.
+const COUNTS: Record<string, number> = {
+ 'feminino/primavera':10,'feminino/verao':10,'feminino/outono':10,'feminino/inverno':9,
+ 'masculino/primavera':9,'masculino/verao':9,'masculino/outono':9,'masculino/inverno':10,
+ 'infantil/primavera':10,'infantil/verao':10,'infantil/outono':10,'infantil/inverno':10
+};
+const PAIRS: Record<SeasonId, readonly string[]> = {
+ primavera:['Rosa e creme','Lavanda e branco','Sálvia e areia','Florais e neutros','Rosa e lavanda'],
+ verao:['Cobalto e branco','Amarelo e areia','Coral e creme','Azul e linho','Amarelo e coral'],
+ outono:['Terracota e creme','Caramelo e chocolate','Oliva e areia','Ferrugem e bege','Chocolate e mostarda'],
+ inverno:['Marinho e carvão','Ameixa e cinza','Azul gelo e creme','Marinho e ameixa','Cinza e azul']
+};
+const FINISHES: Record<CollectionId, readonly string[]> = {
+ feminino:['com sapatilha ou tênis discreto','com camada removível'],
+ masculino:['com tênis neutro','com calçado e sobreposição coordenados'],
+ infantil:['com calçado confortável','com camada leve para brincar']
 };
 export const LOOKS: Look[] = COLLECTIONS.flatMap(collection => SEASONS.flatMap(season =>
-  (IMAGES[collection.id + '/' + season.id] || []).map((image, index) => ({
-    id: collection.id + '-' + season.id + '-' + (index + 1),
-    image, number: index + 1, title: 'Look ' + String(index + 1).padStart(2, '0'), collection, season
-  }))
+ Array.from({length: COUNTS[collection.id + '/' + season.id]}, (_, index) => ({
+   id: collection.id + '-' + season.id + '-' + (index+1),
+   image: 'campaigns/' + season.id + '-' + collection.id + '-' + (index%3+1) + '.webp',
+   number: index+1, title: 'Look ' + String(index+1).padStart(2,'0'),
+   idea: PAIRS[season.id][index%5] + ' ' + FINISHES[collection.id][Math.floor(index/5)], collection, season
+ }))
 ));
 export function gallery(collection: string, season: string): Look[] {
   return LOOKS.filter(look => look.collection.id === collection && look.season.id === season);
@@ -43,5 +49,6 @@ export function findLooks(query = '', collection = '', season = ''): Look[] {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   return LOOKS.filter(look => (!collection || look.collection.id === collection) &&
     (!season || look.season.id === season) &&
-    terms.every(term => normalize([look.title, look.collection.name, look.season.name, look.season.theme].join(' ')).includes(term)));
+    terms.every(term => normalize([look.title, look.idea, look.collection.name, look.season.name, look.season.theme].join(' ')).includes(term)));
 }
+

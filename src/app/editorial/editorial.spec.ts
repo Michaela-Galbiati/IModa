@@ -16,6 +16,13 @@ describe('Editorial catalog', () => {
       }
     }
   });
+  it('uses 36 new campaign images and preserves unique combinations', () => {
+    expect(new Set(LOOKS.map(look => look.image)).size).toBe(36);
+    for (const collection of COLLECTIONS) for (const season of SEASONS) {
+      const items = gallery(collection.id,season.id);
+      expect(new Set(items.map(look => look.idea)).size).toBe(items.length);
+    }
+  });
   it('searches by theme, accents and combined filters', () => {
     expect(findLooks('verao', 'feminino').length).toBe(10);
     expect(findLooks('texturas', 'masculino', 'outono').length).toBe(9);
@@ -40,13 +47,24 @@ describe('Editorial routes, filters and local notebook', () => {
     expect(fixture.nativeElement.querySelectorAll('.editorial-card').length).toBe(10);
     router.navigateByUrl('/look/feminino-primavera-5'); tick(); fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('h1').textContent).toBe('Look 05');
-    expect(fixture.nativeElement.querySelector('.detail-layout img').getAttribute('src')).toBe('assets/fp5.jpg');
+    expect(fixture.nativeElement.querySelector('.detail-layout img').getAttribute('src')).toBe('assets/campaigns/primavera-feminino-2.webp');
     expect(fixture.nativeElement.querySelectorAll('.detail-layout .route-links a').length).toBe(2);
     fixture.nativeElement.querySelectorAll('.detail-layout .route-links a')[1].click(); tick(); fixture.detectChanges();
     expect(router.url).toBe('/look/feminino-primavera-6');
     expect(fixture.nativeElement.querySelector('h1').textContent).toBe('Look 06');
   }));
 
+  it('opens an edition and changes the atelier occasion', fakeAsync(() => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const router = TestBed.inject(Router);
+    fixture.detectChanges();
+    router.navigateByUrl('/estacoes/inverno'); tick(); fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Silêncio urbano');
+    const before = fixture.nativeElement.querySelector('.studio-result h3').textContent;
+    fixture.nativeElement.querySelectorAll('.studio-options button')[2].click(); fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.studio-result h3').textContent).not.toBe(before);
+    expect(fixture.nativeElement.querySelectorAll('.seasonal-collections a').length).toBe(3);
+  }));
   it('restores linked filters, responds to form submit and handles empty results', fakeAsync(() => {
     const fixture = TestBed.createComponent(AppComponent);
     const router = TestBed.inject(Router);
@@ -101,3 +119,4 @@ describe('Editorial routes, filters and local notebook', () => {
     expect(new FavoritesService().ids).toEqual(['infantil-primavera-1']);
   });
 });
+

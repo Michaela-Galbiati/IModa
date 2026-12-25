@@ -35,7 +35,7 @@ Hospede os arquivos gerados em `dist/imoda` em um servidor estático com fallbac
 
 ## Escopo e autoria
 
-Projeto de Michaela Galbiati. As fotografias e a colagem já estavam presentes no repositório original; não há informação de licença das imagens neste repositório. Verifique permissões antes de reutilizá-las. A versão atual mantém Angular 15; uma atualização para uma versão suportada é uma etapa futura.
+Projeto de Michaela Galbiati. As fotografias antigas permanecem no histórico; a nova edição publica somente os moodboards autorais gerados por IA e os pequenos ícones sazonais existentes. A versão atual mantém Angular 15; uma atualização para uma versão suportada é uma etapa futura.
 
 ### Experiência editorial ampliada
 
@@ -45,5 +45,9 @@ Projeto de Michaela Galbiati. As fotografias e a colagem já estavam presentes n
 - `/explorar`: busca insensível a acentos, filtros combináveis e parâmetros de URL (`q`, `colecao`, `estacao`) que podem ser compartilhados.
 - `/favoritos`: coleção pessoal, persistida no mesmo navegador com armazenamento local (sem cadastro, analytics ou backend; funciona em memória se o armazenamento estiver indisponível).
 - `/guia`: orientação editorial para aproveitar as referências das quatro estações.
-- `catalog.ts` centraliza os identificadores e os caminhos já usados pelas galerias, evitando listas duplicadas. As imagens existentes não foram substituídas; as sugestões editoriais são gerais, não identificações de marcas/peças.
+- `catalog.ts` centraliza os identificadores e os caminhos já usados pelas galerias, evitando listas duplicadas. As sugestões editoriais são gerais, não identificações de marcas/peças.
 - Rotas inválidas de look/estação exibem mensagem e caminho de recuperação. A configuração Vercel mantém o fallback SPA para acesso direto/recarregamento de rotas.
+
+
+## The Season Edit
+Quatro edições independentes em /estacoes/primavera, /estacoes/verao, /estacoes/outono e /estacoes/inverno, com paletas, materiais, atelier de ocasiões e navegação para os três lookbooks. Os 116 identificadores continuam válidos e seus favoritos são preservados; são 116 ideias de combinação inspiradas em 36 novos moodboards de campanha, gerados por IA, sem alegação de fotografia real ou venda de roupa. Os arquivos antigos permanecem no histórico do projeto, mas não são publicados pela configuração de assets atual. As imagens conceituais estão em src/assets/campaigns.
