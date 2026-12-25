@@ -5,7 +5,7 @@ import { map } from 'rxjs';
 import { COLLECTIONS, SEASONS, gallery, SeasonId } from './catalog';
 import { LookCardComponent } from './look-card.component';
 
-export const SEASON_STYLES = {
+export const SEASON_STYLES: Record<SeasonId, { number: string; title: string; subtitle: string; colors: readonly string[]; materials: string; ideas: readonly string[] }> = {
   primavera: { number: '01', title: 'Florescer', subtitle: 'Tons botânicos, movimento e leveza', colors: ['#A85E79','#D6B9E4','#A4B79D','#F8E2D0'], materials: 'Viscose, algodão e linho leve', ideas: ['Blusa em tom suave + calça clara + tênis neutro', 'Camada floral + base neutra + bolsa de tecido', 'Peça lavanda + verde sálvia + acessório natural'] },
   verao: { number: '02', title: 'Sob o sol', subtitle: 'Azul profundo, coral e amarelo solar', colors: ['#1555A0','#EC775E','#F6CD64','#F9F4E4'], materials: 'Linho, algodão e fibras respiráveis', ideas: ['Linho branco + azul cobalto + sandália confortável', 'Amarelo solar + bege claro + bolsa de palha', 'Coral + branco + camada leve para a noite'] },
   outono: { number: '03', title: 'Terra em movimento', subtitle: 'Caramelo, ferrugem e texturas naturais', colors: ['#9D4629','#CA8645','#8A6240','#E5D3B8'], materials: 'Sarja, malha e tricô leve', ideas: ['Base creme + jaqueta terracota + calçado marrom', 'Tricô caramelo + calça de sarja + camada removível', 'Tons de chocolate + bege + uma textura de destaque'] },
