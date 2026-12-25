@@ -39,7 +39,7 @@ export class SeasonStudioPage {
   option = 0;
   readonly state$ = this.route.paramMap.pipe(map(params => {
     const season = SEASONS.find(s => s.id === params.get('id'));
-    return season ? { season, style: SEASON_STYLES[season.id as SeasonId], featured: COLLECTIONS.map(c => gallery(c.id,season.id)[0]) } : null;
+    return season ? { season, style: SEASON_STYLES[season.id as SeasonId], featured: COLLECTIONS.map(c => gallery(c.id,season.id)[2]) } : null;
   }));
   constructor(private readonly route: ActivatedRoute) {}
 }

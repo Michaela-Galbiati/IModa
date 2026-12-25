@@ -1,17 +1,22 @@
-<footer class="site-footer">
+<footer class="site-footer studio-footer">
   <div class="wrap">
-    <p class="eyebrow">Guia sazonal</p>
-    <h2>Qual é a sua estação?</h2>
-    <p>Selecione uma estação para descobrir dicas de estilo.</p>
+    <div class="footer-hero">
+      <div class="footer-intro"><p class="eyebrow">IMODA / THE SEASON EDIT</p><h2>Qual é a sua estação?</h2><p>Quatro formas de vestir o seu próprio estilo. Descubra novas ideias a qualquer momento do ano.</p></div>
+      <a class="footer-cta" routerLink="/explorar">Explore todos os looks <span aria-hidden="true">↗</span></a>
+    </div>
     <div class="season-grid">
-      <div *ngFor="let season of seasons; index as index" class="season-card">
+      <div *ngFor="let season of seasons; index as index" class="season-card" [attr.data-season]="season.id">
         <button type="button" (click)="toggleSeason(index)" [attr.aria-expanded]="season.open" [attr.aria-controls]="'tip-' + index">
-          <img [src]="'assets/' + season.icon" alt="" width="36" height="36">
-          {{ season.name }} <span aria-hidden="true">{{ season.open ? '−' : '+' }}</span>
+          <span class="footer-season-index">0{{ index + 1 }}</span><span>{{ season.name }}</span><span class="footer-toggle" aria-hidden="true">{{ season.open ? '−' : '+' }}</span>
         </button>
-        <p [id]="'tip-' + index" [hidden]="!season.open">{{ season.tip }}</p>
+        <div class="footer-season-details" [id]="'tip-' + index" [hidden]="!season.open"><p>{{ season.tip }}</p><a [routerLink]="['/estacoes',season.id]">Ver edição ↗</a></div>
       </div>
     </div>
-    <div class="footer-end"><span class="brand">I<span>Moda.</span></span><p>Crie seu próprio estilo. Seja sua verdadeira versão.</p><small>Projeto de portfólio</small></div>
+    <div class="footer-navigation">
+      <div class="footer-brand"><a class="brand" routerLink="/" aria-label="IModa, início">I<span>Moda.</span></a><p>Crie seu próprio estilo. Seja sua verdadeira versão.</p></div>
+      <nav aria-label="Coleções"><h3>Universos</h3><a routerLink="/feminino">Feminina</a><a routerLink="/masculino">Masculina</a><a routerLink="/infantil">Infantil</a></nav>
+      <nav aria-label="Ferramentas"><h3>Descubra</h3><a routerLink="/explorar">Lookbooks</a><a routerLink="/favoritos">Meu caderno</a><a routerLink="/guia">Guia de estilo</a></nav>
+    </div>
+    <div class="footer-end"><small>IModa · Projeto de portfólio editorial</small><small>Conceitos visuais gerados por IA</small><a routerLink="/">Voltar ao início ↑</a></div>
   </div>
 </footer>

@@ -16,8 +16,8 @@ describe('Editorial catalog', () => {
       }
     }
   });
-  it('uses 36 new campaign images and preserves unique combinations', () => {
-    expect(new Set(LOOKS.map(look => look.image)).size).toBe(36);
+  it('uses independent campaign images for all 116 looks and preserves unique combinations', () => {
+    expect(new Set(LOOKS.map(look => look.image)).size).toBe(116);
     for (const collection of COLLECTIONS) for (const season of SEASONS) {
       const items = gallery(collection.id,season.id);
       expect(new Set(items.map(look => look.idea)).size).toBe(items.length);
@@ -47,7 +47,7 @@ describe('Editorial routes, filters and local notebook', () => {
     expect(fixture.nativeElement.querySelectorAll('.editorial-card').length).toBe(10);
     router.navigateByUrl('/look/feminino-primavera-5'); tick(); fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('h1').textContent).toBe('Look 05');
-    expect(fixture.nativeElement.querySelector('.detail-layout img').getAttribute('src')).toBe('assets/campaigns/primavera-feminino-2.webp');
+    expect(fixture.nativeElement.querySelector('.detail-layout img').getAttribute('src')).toBe('assets/campaigns/primavera-feminino-5.webp');
     expect(fixture.nativeElement.querySelectorAll('.detail-layout .route-links a').length).toBe(2);
     fixture.nativeElement.querySelectorAll('.detail-layout .route-links a')[1].click(); tick(); fixture.detectChanges();
     expect(router.url).toBe('/look/feminino-primavera-6');

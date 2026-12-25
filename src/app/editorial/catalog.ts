@@ -13,8 +13,7 @@ export const SEASONS: readonly Season[] = [
 ] as const;
 export type CollectionId = typeof COLLECTIONS[number]['id'];
 export interface Look { id: string; image: string; title: string; number: number; idea: string; collection: typeof COLLECTIONS[number]; season: typeof SEASONS[number]; }
-// Mantém os 116 identificadores e links originais; o novo arquivo usa 36 conceitos visuais
-// como moodboards para 116 ideias de combinação, não 116 fotografias distintas.
+// Mantém os 116 identificadores e links originais, com uma imagem própria para cada look.
 const COUNTS: Record<string, number> = {
  'feminino/primavera':10,'feminino/verao':10,'feminino/outono':10,'feminino/inverno':9,
  'masculino/primavera':9,'masculino/verao':9,'masculino/outono':9,'masculino/inverno':10,
@@ -34,7 +33,7 @@ const FINISHES: Record<CollectionId, readonly string[]> = {
 export const LOOKS: Look[] = COLLECTIONS.flatMap(collection => SEASONS.flatMap(season =>
  Array.from({length: COUNTS[collection.id + '/' + season.id]}, (_, index) => ({
    id: collection.id + '-' + season.id + '-' + (index+1),
-   image: 'campaigns/' + season.id + '-' + collection.id + '-' + (index%3+1) + '.webp',
+   image: 'campaigns/' + season.id + '-' + collection.id + '-' + (index+1) + '.webp',
    number: index+1, title: 'Look ' + String(index+1).padStart(2,'0'),
    idea: PAIRS[season.id][index%5] + ' ' + FINISHES[collection.id][Math.floor(index/5)], collection, season
  }))

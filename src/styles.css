@@ -310,3 +310,39 @@ a:focus-visible, button:focus-visible, main:focus-visible { outline: 3px solid #
 @media(max-width:860px){.site-header{position:relative}.edition-heading{grid-template-columns:1fr;gap:18px}.season-covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.season-cover{aspect-ratio:4/5}.edition-banner span:nth-child(2){display:none}.season-feature{grid-template-columns:1fr}.season-feature img{min-height:0;max-height:470px;aspect-ratio:1}.style-studio{grid-template-columns:1fr}.atelier-call{grid-template-columns:1fr}.atelier-call img{max-height:330px}.seasonal-collections{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:470px){.seasons-home{padding-block:30px 40px}.edition-heading h1{font-size:clamp(3rem,12vw,5rem)}.cover-tint strong{font-size:1.7rem}.cover-tint span,.cover-tint small{font-size:.53rem;letter-spacing:.05em}.season-cover .cover-tint{padding:12px 9px}.seasonal-collections{grid-template-columns:1fr}.edition-nav a{flex-basis:45%}.edition-banner{font-size:.55rem}.edition-count{font-size:.58rem}.season-feature img{max-height:360px}.season-feature>div{padding:24px}.style-studio{gap:20px}.editorial-card .look-label{padding:10px 0}.look-idea{min-height:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Edition footer and independently tappable calls to action. */
+.atelier-actions {display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:24px}
+.atelier-actions .button,.atelier-secondary {display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:0;padding:12px 20px;margin:0;border-radius:999px;line-height:1.2;text-decoration:none;font-weight:700}
+.atelier-secondary {border:1px solid #ffffff65;color:white;background:transparent}
+.atelier-secondary:hover,.atelier-secondary:focus-visible {background:#ffffff15;border-color:white}
+.studio-footer {background:#23202b;color:#f7f2ef;padding:58px 0 24px}
+.studio-footer .footer-hero {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.studio-footer .eyebrow {color:#d8a9c3;letter-spacing:.15em}
+.studio-footer .footer-intro h2 {font-size:clamp(2.5rem,5vw,4.2rem);color:#fff;margin:14px 0 12px}
+.studio-footer .footer-intro p:last-child {color:#d9d2d8;max-width:52ch}
+.footer-cta {display:inline-flex;align-items:center;gap:18px;justify-content:center;padding:12px 18px;border:1px solid #ffffff60;border-radius:99px;min-height:48px;color:#fff;text-decoration:none;font-size:.84rem;font-weight:700}
+.footer-cta:hover {background:#ffffff15}
+.studio-footer .season-grid {margin-top:30px;gap:12px}
+.studio-footer .season-card {background:#302c37;border:1px solid #ffffff24;border-top:3px solid var(--chapter-pop,#f2ccd8);border-radius:8px;overflow:hidden}
+.studio-footer .season-card button {color:#f7f2ef;background:none;min-height:68px;padding:14px 16px;gap:10px}
+.studio-footer .season-card button:hover {background:#ffffff12}
+.studio-footer .season-card button span {margin:0}
+.studio-footer .footer-season-index {color:var(--chapter-light,#f2ccd8);font-size:.72rem;letter-spacing:.08em}
+.studio-footer .footer-toggle {margin-left:auto!important;font-size:1.3rem}
+.studio-footer .footer-season-details {padding:0 16px 16px}
+.studio-footer .footer-season-details p {color:#e0dae0;padding:0;margin:0 0 8px}
+.studio-footer .footer-season-details a {display:inline-flex;align-items:center;min-height:44px;color:var(--chapter-light,#f2ccd8);text-underline-offset:4px}
+.footer-navigation {display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;border-top:1px solid #ffffff24;margin-top:34px;padding-top:30px}
+.footer-brand .brand {display:inline-block;color:white;font-size:2.4rem;font-weight:800;text-decoration:none;line-height:.9}
+.footer-brand .brand span {color:#f0bbd1}
+.footer-brand p {max-width:30ch;color:#d9d2d8;margin-top:12px;font-size:.9rem}
+.footer-navigation h3 {font-size:.83rem;letter-spacing:.13em;text-transform:uppercase;margin:0 0 8px;color:#f0bbd1}
+.footer-navigation nav a {display:flex;align-items:center;min-height:44px;text-decoration:none;color:#f7f2ef;font-size:.9rem}
+.footer-navigation nav a:hover {text-decoration:underline;text-underline-offset:4px}
+.studio-footer .footer-end {border-color:#ffffff24;margin-top:28px;gap:16px;flex-wrap:wrap}
+.studio-footer .footer-end small,.studio-footer .footer-end a {color:#d9d2d8;font-size:.8rem}
+.studio-footer .footer-end a {min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+@media(max-width:700px){.studio-footer{padding:40px 0 20px}.studio-footer .footer-hero{grid-template-columns:1fr;align-items:start}.footer-cta{justify-self:start}.footer-navigation{grid-template-columns:1fr 1fr;gap:22px}.footer-brand{grid-column:1/-1}.studio-footer .season-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.atelier-actions{align-items:stretch;flex-direction:column}.atelier-actions a{justify-content:center;width:100%}.studio-footer .season-grid{grid-template-columns:1fr}.studio-footer .footer-end{align-items:flex-start;flex-direction:column;gap:8px}}
