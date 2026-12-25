@@ -244,3 +244,69 @@ a:focus-visible, button:focus-visible, main:focus-visible { outline: 3px solid #
   .collection-spread .collection-card:nth-child(n) { margin-top: 0; }
   .collection-spread .collection-card img, .collection-spread .collection-card:nth-child(2) img { aspect-ratio: 4/3; }
 }
+
+
+/* The Season Edit — four independent art directions, one shared studio. */
+:root{--paper:#f9f6f0;--ink:#24211f;--muted:#625a56;--line:#d8d0c8;--accent:#963d5f;--wine:#3c3042;--blush:#f5deeb}
+[data-season="primavera"]{--chapter:#78425a;--chapter-light:#edc9df;--chapter-pop:#b6c6a8;--chapter-bg:#f7e7f2}
+[data-season="verao"]{--chapter:#164e91;--chapter-light:#ffdb7f;--chapter-pop:#e76c53;--chapter-bg:#fff1cd}
+[data-season="outono"]{--chapter:#83412b;--chapter-light:#e9b681;--chapter-pop:#c87946;--chapter-bg:#f0e2d2}
+[data-season="inverno"]{--chapter:#273952;--chapter-light:#bccfe2;--chapter-pop:#7f4a72;--chapter-bg:#e4eaf1}
+.site-header{position:sticky;top:0;background:rgba(249,246,240,.97);z-index:8;box-shadow:0 2px 14px #2323230a}
+.header-inner{min-height:68px}
+.brand{font:800 2.15rem/1 var(--sans);letter-spacing:-.12em}.brand span{font-weight:500;color:#963d5f}
+.site-header nav a{font-size:.8rem}.header-note{font-size:.62rem;font-weight:800}
+.edition-banner{background:#25221f;color:#fff;display:flex;justify-content:space-between;gap:12px;padding:11px max(16px,calc((100vw - 1240px)/2));font-size:.62rem;letter-spacing:.16em;font-weight:700}
+.seasons-home{padding-block:42px 65px}
+.edition-heading{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:36px;margin:0 0 34px}
+.edition-heading h1{font-size:clamp(4rem,8vw,8rem);font-weight:400;line-height:.87;letter-spacing:-.085em;margin-top:16px}
+.edition-heading h1 em{color:#963d5f;font-weight:400}
+.edition-intro{padding-bottom:4px;max-width:42ch;font-size:1.05rem}
+.edition-count{font-size:.66rem;letter-spacing:.12em;font-weight:700;margin-top:18px}
+.button{border-radius:99px;padding:14px 22px;font-size:.86rem;transition:background .2s,transform .2s}
+.button:hover{transform:translateY(-2px)}
+.season-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.season-cover{min-width:0;isolation:isolate;position:relative;display:block;overflow:hidden;text-decoration:none;border-radius:4px;aspect-ratio:3/4.7;background:var(--chapter);color:white;transition:transform .35s ease}
+.season-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.season-cover:hover img,.season-cover:focus-visible img{transform:scale(1.06)}
+.season-cover .cover-tint{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 16px;color:white;background:linear-gradient(180deg,transparent 26%, color-mix(in srgb,var(--chapter) 40%,transparent) 54%,var(--chapter) 100%);}
+.cover-tint span,.cover-tint small{font-size:.67rem;letter-spacing:.12em;font-weight:700}
+.cover-tint strong{font:400 clamp(2rem,3.7vw,3.7rem)/1.02 var(--serif);letter-spacing:-.06em;margin:9px 0 15px}
+.cover-tint small{color:var(--chapter-light)}
+.season-cover:nth-child(2){animation-delay:.08s}.season-cover:nth-child(3){animation-delay:.15s}.season-cover:nth-child(4){animation-delay:.22s}
+@keyframes edition-in{from{opacity:.1;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.edition-heading,.season-cover,.season-feature{animation:edition-in .65s both ease-out}
+.image-disclosure{font-size:.72rem;color:var(--muted);margin-top:12px}
+.edit-collections{padding-block:42px 65px;border-top:1px solid var(--line)}
+.seasonal-collections .collection-card{border-radius:5px;background:var(--chapter-bg,#f1e9df);border:1px solid var(--line);transition:transform .3s;display:grid}
+.seasonal-collections .collection-card:hover{transform:translateY(-5px)}
+.seasonal-collections .collection-card img{aspect-ratio:1;object-fit:cover}
+.seasonal-collections .collection-card strong{font-size:clamp(1.4rem,2.3vw,2.4rem);display:block;color:var(--chapter,var(--ink))}
+.atelier-call{display:grid;grid-template-columns:1fr 1.1fr;background:#30283b;color:#fff;margin-bottom:70px;align-items:center}
+.atelier-call img{height:100%;width:100%;object-fit:cover;max-height:480px}
+.atelier-call>div{padding:clamp(24px,5vw,75px)}
+.atelier-call h2{font-size:clamp(2.7rem,5vw,5rem);line-height:.92;margin:20px 0}
+.atelier-call .eyebrow{color:#d7b7d9}.atelier-call .button{background:#f0d5e9;color:#30283b}
+.edition-nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}.edition-nav a{flex:1 1 120px;min-height:44px;text-align:center;padding:12px;text-decoration:none;background:var(--chapter-bg);color:var(--chapter);border:1px solid transparent;font-weight:700;border-radius:99px}.edition-nav .current,.edition-nav a:hover{background:var(--chapter);color:white}
+.season-feature{display:grid;grid-template-columns:1.2fr 1fr;background:var(--chapter-bg);border:1px solid var(--chapter-light);overflow:hidden;border-radius:5px}
+.season-feature>div{padding:clamp(25px,5vw,65px);align-self:center;color:var(--chapter)}
+.season-feature h1{font-size:clamp(3.1rem,6.5vw,6.8rem);line-height:.92;letter-spacing:-.07em;margin:18px 0}.season-feature h1 span{color:var(--chapter-pop)}
+.season-feature .eyebrow{color:var(--chapter)}
+.chapter-label{font-weight:800;margin-bottom:16px}.material-note{font-weight:650;margin-top:18px}
+.palette{display:flex;gap:6px;margin-top:18px}.palette span{height:40px;width:min(23%,70px);border-radius:99px;border:1px solid #2223}
+.season-feature .button{background:var(--chapter)}.season-feature figure{display:flex;flex-direction:column;margin:0;background:var(--chapter);color:white}.season-feature img{height:100%;width:100%;min-height:340px;object-fit:cover}.season-feature figcaption{padding:12px;font-size:.7rem;text-align:right}
+.style-studio{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;padding:36px 0;margin:24px 0 55px;border-block:1px solid var(--line)}
+.style-studio h2{font-size:clamp(2.3rem,4vw,3.8rem);margin:8px 0 12px}
+.studio-options{display:flex;gap:8px;flex-wrap:wrap}.studio-options button{min-height:44px;padding:9px 15px;border-radius:99px;border:1px solid var(--chapter);background:transparent;color:var(--chapter);cursor:pointer;font-size:.85rem;font-weight:700}.studio-options button[aria-pressed=true]{color:white;background:var(--chapter)}
+.studio-result{padding:24px;margin-top:18px;background:var(--chapter-bg);border-radius:8px}.studio-result h3{font:400 clamp(1.4rem,2.4vw,2rem)/1.2 var(--serif);color:var(--chapter);margin:12px 0}
+.style-notes{padding-block:42px 20px}
+.season-spread>div{background:var(--chapter);color:white}.season-spread .editorial-theme{color:var(--chapter-light)}.season-spread figure img{object-fit:cover;object-position:center}
+.editorial-card img,.looks .editorial-card img{aspect-ratio:1;object-fit:cover;border-radius:4px;transition:filter .25s,transform .4s}.editorial-card a:hover img{filter:saturate(1.12);transform:scale(.98)}
+.look-label strong,.favorite-button{color:var(--chapter,var(--wine))}.look-idea{font-size:.78rem;font-weight:600;line-height:1.4;min-height:2.8em;color:var(--chapter,var(--ink))}
+.lookbook h2,.detail-layout h1{color:var(--chapter,var(--wine))}.detail-layout>div{border-color:var(--chapter,var(--wine))}.detail-layout .editorial-theme{color:var(--chapter,var(--wine))}
+.detail-layout .action-button{background:var(--chapter,var(--wine))}.detail-photo img{aspect-ratio:1;object-fit:contain}
+.magazine-grid app-look-card:nth-child(5n+1) img{aspect-ratio:1.3;object-fit:cover}
+.site-footer{background:#e9e3de}.season-card button:hover{background:#f4dfeb}
+@media(max-width:860px){.site-header{position:relative}.edition-heading{grid-template-columns:1fr;gap:18px}.season-covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.season-cover{aspect-ratio:4/5}.edition-banner span:nth-child(2){display:none}.season-feature{grid-template-columns:1fr}.season-feature img{min-height:0;max-height:470px;aspect-ratio:1}.style-studio{grid-template-columns:1fr}.atelier-call{grid-template-columns:1fr}.atelier-call img{max-height:330px}.seasonal-collections{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:470px){.seasons-home{padding-block:30px 40px}.edition-heading h1{font-size:clamp(3rem,12vw,5rem)}.cover-tint strong{font-size:1.7rem}.cover-tint span,.cover-tint small{font-size:.53rem;letter-spacing:.05em}.season-cover .cover-tint{padding:12px 9px}.seasonal-collections{grid-template-columns:1fr}.edition-nav a{flex-basis:45%}.edition-banner{font-size:.55rem}.edition-count{font-size:.58rem}.season-feature img{max-height:360px}.season-feature>div{padding:24px}.style-studio{gap:20px}.editorial-card .look-label{padding:10px 0}.look-idea{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

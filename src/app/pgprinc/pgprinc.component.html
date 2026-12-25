@@ -1,30 +1,20 @@
-<section class="wrap issue-masthead" aria-label="IModa, edição de estilo">
-  <span class="issue-volume">O ARQUIVO DE ESTILO<br>EDIÇÃO 01</span>
-  <p class="masthead-word" aria-hidden="true">IModa<span>.</span></p>
-  <span class="issue-volume issue-right">03 COLEÇÕES<br>04 ESTAÇÕES</span>
+<div class="edition-banner"><span>IMODA / THE SEASON EDIT</span><span>MODA · ESTILO · IDENTIDADE</span><span>01—04 / BRASIL</span></div>
+<section class="wrap seasons-home">
+  <div class="edition-heading"><div><p class="eyebrow">Uma revista digital de moda</p><h1>Vista as<br> <em>quatro estações.</em></h1></div><div class="edition-intro"><p>Da primeira flor ao último dia de inverno. Descubra cores, texturas e novas formas de vestir o que você já ama.</p><a class="button" routerLink="/estacoes/verao">Descubra a edição ↗</a><p class="edition-count">04 EDIÇÕES &nbsp; / &nbsp; 03 UNIVERSOS &nbsp; / &nbsp; 116 IDEIAS</p></div></div>
+  <div class="season-covers">
+    <a routerLink="/estacoes/primavera" class="season-cover" data-season="primavera"><img src="assets/campaigns/primavera-feminino-1.webp" alt="Conceito de moda primavera em rosa suave" fetchpriority="high"><div class="cover-tint"><span>01 / PRIMAVERA</span><strong>Florescer.</strong><small>ROSA · LAVANDA · SÁLVIA ↗</small></div></a>
+    <a routerLink="/estacoes/verao" class="season-cover" data-season="verao"><img src="assets/campaigns/verao-feminino-1.webp" alt="Conceito de moda verão em azul cobalto" fetchpriority="high"><div class="cover-tint"><span>02 / VERÃO</span><strong>Sob o sol.</strong><small>COBALTO · CORAL · AMARELO ↗</small></div></a>
+    <a routerLink="/estacoes/outono" class="season-cover" data-season="outono"><img src="assets/campaigns/outono-feminino-1.webp" alt="Conceito de moda outono em terracota" loading="lazy"><div class="cover-tint"><span>03 / OUTONO</span><strong>Terra.</strong><small>CARAMELO · FERRUGEM · CREME ↗</small></div></a>
+    <a routerLink="/estacoes/inverno" class="season-cover" data-season="inverno"><img src="assets/campaigns/inverno-feminino-1.webp" alt="Conceito de moda inverno em marinho" loading="lazy"><div class="cover-tint"><span>04 / INVERNO</span><strong>Silêncio.</strong><small>MARINHO · AMEIXA · GELO ↗</small></div></a>
+  </div>
+  <p class="image-disclosure">Campanhas visuais conceituais geradas por IA, não fotografias de produtos reais.</p>
 </section>
-<section class="issue-cover">
-  <figure class="cover-picture"><img src="assets/fp1.jpg" alt="Referência editorial de primavera, em fundo amarelo" fetchpriority="high"><figcaption>01 / PRIMAVERA · MODA FEMININA</figcaption></figure>
-  <div class="cover-copy"><p class="eyebrow">O estilo não tem estação</p><h1>Seu estilo,<br><em>suas regras.</em></h1><p>Um arquivo visual para experimentar novas combinações e encontrar referências em todas as estações.</p><a class="button" routerLink="/explorar">Explore o arquivo <span class="arrow" aria-hidden="true"></span></a><a class="cover-secondary" href="#colecoes">Ver coleções ↓</a></div>
-</section>
-<section class="wrap collections" id="colecoes">
-  <div class="section-heading"><p class="eyebrow">Encontre sua inspiração</p><h2>Escolha sua coleção.</h2></div>
-  <div class="collection-grid collection-spread">
-    <a class="collection-card" routerLink="/feminino"><img src="assets/fv1.jpg" alt="" loading="lazy"><span><small>01 / COLEÇÃO</small><strong>Feminina <i class="arrow" aria-hidden="true"></i></strong></span></a>
-    <a class="collection-card" routerLink="/masculino"><img src="assets/mp1.jpg" alt="" loading="lazy"><span><small>02 / COLEÇÃO</small><strong>Masculina <i class="arrow" aria-hidden="true"></i></strong></span></a>
-    <a class="collection-card" routerLink="/infantil"><img src="assets/v1.jpg" alt="" loading="lazy"><span><small>03 / COLEÇÃO</small><strong>Infantil <i class="arrow" aria-hidden="true"></i></strong></span></a>
+<section class="wrap edit-collections">
+  <div class="section-heading"><p class="eyebrow">O guardar-roupa muda, você continua.</p><h2>Três universos.<br>Um estilo próprio.</h2></div>
+  <div class="collection-grid seasonal-collections">
+    <a routerLink="/feminino" class="collection-card" data-season="primavera"><img src="assets/campaigns/primavera-feminino-2.webp" alt="Referência conceitual feminina" loading="lazy"><span><small>01 / FEMININA</small><strong>Estilo em movimento ↗</strong></span></a>
+    <a routerLink="/masculino" class="collection-card" data-season="outono"><img src="assets/campaigns/outono-masculino-2.webp" alt="Referência conceitual masculina" loading="lazy"><span><small>02 / MASCULINA</small><strong>Textura e presença ↗</strong></span></a>
+    <a routerLink="/infantil" class="collection-card" data-season="verao"><img src="assets/campaigns/verao-infantil-2.webp" alt="Referência conceitual infantil" loading="lazy"><span><small>03 / INFANTIL</small><strong>Liberdade para brincar ↗</strong></span></a>
   </div>
 </section>
-
-<section class="wrap archive-feature">
-  <picture><source media="(max-width: 560px)" srcset="assets/modar.webp"><img src="assets/moda.webp" alt="Colagem editorial original IModa com referências de diferentes estações" loading="lazy"></picture>
-  <div><p class="eyebrow">Do arquivo original</p><h2>O estilo se reinventa.</h2><p>Da galeria original à biblioteca de looks. Escolha referências livremente e organize seu próprio caderno.</p><a routerLink="/guia" class="text-link">Conheça o guia →</a></div>
-</section>
-<section class="wrap collections">
-  <div class="section-heading"><p class="eyebrow">Seu caderno editorial</p><h2>Inspiração que vai além da galeria.</h2></div>
-  <div class="guide-grid">
-    <article class="editorial-panel"><h2>Explore</h2><p>Encontre referências por estação, coleção ou tema.</p><a routerLink="/explorar" class="text-link">Buscar inspiração →</a></article>
-    <article class="editorial-panel"><h2>Guarde ideias</h2><p>Monte um caderno de favoritos privado, no seu navegador.</p><a routerLink="/favoritos" class="text-link">Meus favoritos →</a></article>
-    <article class="editorial-panel"><h2>Crie combinações</h2><p>Descubra dicas para adaptar referências ao seu dia a dia.</p><a routerLink="/guia" class="text-link">Ler o guia de estilo →</a></article>
-  </div>
-</section>
+<section class="wrap atelier-call"><img src="assets/campaigns/inverno-masculino-3.webp" alt="Conceito urbano de inverno" loading="lazy"><div><p class="eyebrow">THE STYLE ATELIER</p><h2>Mais combinações.<br>Menos regras.</h2><p>Escolha sua estação, experimente sugestões de cores e monte um look para a sua ocasião. Salve suas ideias preferidas no seu caderno pessoal.</p><a class="button" routerLink="/estacoes/inverno">Entrar no atelier ↗</a> <a class="text-link" routerLink="/favoritos">Meu caderno →</a></div></section>

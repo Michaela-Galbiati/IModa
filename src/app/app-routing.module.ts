@@ -6,6 +6,8 @@ import { FemininoComponent } from './feminino/feminino.component';
 
 import { ExplorePage, FavoritesPage, GuidePage, LookPage, SeasonPage } from './editorial/editorial-pages';
 
+import { SeasonStudioPage } from './editorial/season-studio';
+
 const routes: Routes = [
   { path: '', component: PgprincComponent, pathMatch: 'full', title: 'IModa | Guia de estilo' },
   { path: 'infantil', component: InfantilComponent, title: 'Moda infantil | IModa' },
@@ -14,9 +16,11 @@ const routes: Routes = [
   { path: 'explorar', component: ExplorePage, title: 'Explorar inspirações | IModa' },
   { path: 'favoritos', component: FavoritesPage, title: 'Meus favoritos | IModa' },
   { path: 'guia', component: GuidePage, title: 'Guia de estilo | IModa' },
+  { path: 'estacoes/:id', component: SeasonStudioPage, title: 'Edições e atelier | IModa' },
   { path: 'look/:id', component: LookPage, title: 'Detalhe de inspiração | IModa' },
   { path: ':collection/:season', component: SeasonPage, title: 'Lookbook sazonal | IModa' },
   { path: '**', redirectTo: '' }
 ];
 
 export const routing = RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' });
+
