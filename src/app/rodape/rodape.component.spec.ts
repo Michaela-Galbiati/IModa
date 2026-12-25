@@ -1,9 +1,10 @@
+import { RouterTestingModule } from '@angular/router/testing';
 import { TestBed } from '@angular/core/testing';
 import { RodapeComponent } from './rodape.component';
 
 describe('Seasonal guide', () => {
   it('opens and closes independent tips with accessible state', async () => {
-    await TestBed.configureTestingModule({ declarations: [RodapeComponent] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [RouterTestingModule], declarations: [RodapeComponent] }).compileComponents();
     const fixture = TestBed.createComponent(RodapeComponent);
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
