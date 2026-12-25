@@ -8,14 +8,15 @@ describe('IModa navigation', () => {
     await TestBed.configureTestingModule({ imports: [AppModule] }).compileComponents();
   });
 
-  it('renders the real landing page and all three collection links', fakeAsync(() => {
+  it('renders four seasonal editions and all three collection links', fakeAsync(() => {
     const fixture = TestBed.createComponent(AppComponent);
     const router = TestBed.inject(Router);
     fixture.detectChanges();
     router.navigateByUrl('/');
     tick();
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Seu estilo');
+    expect(fixture.nativeElement.querySelector('h1').textContent).toContain('quatro estações');
+    expect(fixture.nativeElement.querySelectorAll('.season-cover').length).toBe(4);
     expect(fixture.nativeElement.querySelectorAll('.collection-card').length).toBe(3);
   }));
 
